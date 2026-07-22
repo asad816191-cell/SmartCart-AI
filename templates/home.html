@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}
+SmartCart AI X
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+<div class="particles">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+    <div class="hero-left">
+
+        <span class="hero-tag">
+
+            🚀 THE FUTURE OF SHOPPING
+
+        </span>
+
+        <h1>
+
+            Smart Shopping
+
+            <span>Powered by AI</span>
+
+        </h1>
+
+        <p>
+
+            Experience the next generation of shopping with Artificial Intelligence,
+            futuristic design, lightning-fast performance, and premium user experience.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/product" class="btn">
+
+                Explore Products
+
+            </a>
+
+            <a href="/ai" class="btn secondary">
+
+                Talk To AI
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div id="robot-container">
+
+    <div class="ring ring1"></div>
+
+    <div class="ring ring2"></div>
+
+    <div class="ring ring3"></div>
+
+</div>
+
+    </div>
+
+</section>
+
+<section class="featured-products">
+    <div class="container">
+
+        <div class="section-heading">
+            <h1>Featured Products</h1>
+            <p>Scroll down to explore top-rated AI-powered products handpicked for you.</p>
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="{{ product["image"] }}" alt="{{ product["name"] }}">
+                </div>
+
+                <div class="product-content">
+                    <h2>{{ product["name"] }}</h2>
+                    <p>Best choice for smart shopping.</p>
+                    <div class="price-row">
+                        <h3>Rs. {{ product["price"] }}</h3>
+                    </div>
+                    <a href="/product" class="btn">View Products</a>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <h1>About SmartCart AI X</h1>
+            <p>Learn why SmartCart is the future of online shopping.</p>
+        </div>
+
+        <div class="about-box">
+            <p>SmartCart AI X ek modern shopping website hai jo Artificial Intelligence ke zariye aap ko tezi aur sahulat se products dikhati hai. Yahan aap smart products browse kar sakte hain, AI recommendations pa sakte hain, aur apna cart asani se manage kar sakte hain.</p>
+            <p>Website ki khas features mein shamil hain:</p>
+            <ul class="about-list">
+                <li>AI-powered product suggestions</li>
+                <li>Fast search aur simple navigation</li>
+                <li>Personalized profile aur secure login</li>
+                <li>Real-time cart management</li>
+                <li>Mobile-friendly design aur futuristic interface</li>
+            </ul>
+            <p>SmartCart AI X ka maqsad hai shopping experience ko intelligent, interactive, aur user-friendly banana. Hamari website har user ke liye safe aur convenient shopping ka platform provide karti hai.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+
+    <div class="container">
+
+        <h2>SMARTCART AI X</h2>
+
+        <p>
+            The Future of AI Powered Shopping • 2050 Edition
+        </p>
+
+        <div class="footer-icons">
+
+            <i class="ri-facebook-circle-fill"></i>
+
+            <i class="ri-instagram-line"></i>
+
+            <i class="ri-twitter-x-line"></i>
+
+            <i class="ri-github-fill"></i>
+
+        </div>
+
+        <p class="copyright">
+
+            © 2026 SmartCart AI. All Rights Reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+{% endblock %}
+/* ==========================================
+   SMART STICKY NAVBAR
+========================================== */
+
+.navbar.scrolled{
+
+padding:6px 0;
+
+background:rgba(5,8,22,.85);
+
+backdrop-filter:blur(30px);
+
+box-shadow:0 10px 35px rgba(0,245,255,.15);
+
+border-bottom:1px solid rgba(0,245,255,.20);
+
+transition:all .35s ease;
+
+}
+
+.navbar.scrolled .logo{
+
+transform:scale(.95);
+
+transition:.35s;
+
+}
+
+.nav-links a{
+
+transition:color .3s ease, transform .3s ease;
+
+}
+
+.nav-links a:hover{
+
+transform:translateY(-2px);
+
+color:var(--primary);
+
+}

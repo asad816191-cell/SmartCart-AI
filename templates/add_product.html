@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Product
+{% endblock %}
+
+{% block content %}
+
+<div class="container" style="padding:60px 0; max-width:600px;">
+
+    <h1>➕ Add New Product</h1>
+
+    <br>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Product Name"
+            required
+            style="width:100%; padding:12px; margin-bottom:15px;">
+
+        <input
+            type="number"
+            name="price"
+            placeholder="Price"
+            required
+            style="width:100%; padding:12px; margin-bottom:15px;">
+
+        <input
+            type="text"
+            name="image"
+            placeholder="Image URL"
+            required
+            style="width:100%; padding:12px; margin-bottom:20px;">
+
+        <button type="submit" class="btn">
+            Add Product
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

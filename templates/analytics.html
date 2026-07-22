@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Analytics Dashboard
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+<div class="container">
+
+<h1 style="text-align:center; margin-bottom:40px;">
+📊 AI Sales Analytics Dashboard
+</h1>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+
+<div class="profile-card">
+<h2>📦 Products</h2>
+<h1>{{ total_products }}</h1>
+</div>
+
+<div class="profile-card">
+<h2>👥 Users</h2>
+<h1>{{ total_users }}</h1>
+</div>
+
+<div class="profile-card">
+<h2>🛒 Orders</h2>
+<h1>{{ total_orders }}</h1>
+</div>
+
+<div class="profile-card">
+<h2>💰 Sales</h2>
+<h1>Rs. {{ total_sales }}</h1>
+</div>
+
+</div>
+
+<br><br>
+
+<div class="profile-card">
+
+<h2>🤖 AI Business Summary</h2>
+
+<p>
+
+Your SmartCart AI store is performing well.
+
+Products and users are increasing steadily.
+
+Keep adding products and promoting your store to boost sales.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

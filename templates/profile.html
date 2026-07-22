@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Profile
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+<div class="container">
+
+<div class="profile-card">
+
+<div class="profile-avatar">
+👤
+</div>
+
+<h1>My Profile</h1>
+
+{% if user %}
+
+<div class="profile-info">
+
+<p>
+<strong>Name:</strong>
+{{ user['name'] }}
+</p>
+
+<p>
+<strong>Email:</strong>
+{{ user['email'] }}
+</p>
+
+</div>
+
+{% else %}
+
+<p>User not found.</p>
+
+{% endif %}
+
+<div style="margin-top:30px;">
+
+<a href="/product" class="btn">
+🛒 Continue Shopping
+</a>
+<a href="/my-orders" class="btn">
+📦 My Orders
+</a>
+<a href="/logout" class="btn">
+🚪 Logout
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

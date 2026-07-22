@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}
+SmartCart AI
+{% endblock %}
+
+{% block content %}
+
+<section class="ai-page">
+
+    <div class="container">
+
+        <div class="ai-chat-box">
+
+            <div class="ai-header">
+
+                <div class="ai-avatar">
+                    🤖
+                </div>
+
+                <div>
+                    <h2>SmartCart AI Assistant</h2>
+                    <p>Ask anything about our products</p>
+                </div>
+
+            </div>
+
+            <div class="chat-area">
+
+                {% if question %}
+
+                <div class="user-message">
+
+                    {{ question }}
+
+                </div>
+
+                {% endif %}
+
+                {% if answer %}
+
+                <div class="bot-message">
+
+                    🤖 {{ answer|safe }}
+
+                </div>
+
+                {% if "Gaming Laptop" in answer %}
+
+                <div class="ai-product-card">
+
+                    <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6" alt="Gaming Laptop">
+
+                    <h3>Gaming Laptop</h3>
+
+                    <p>Rs. 250000</p>
+
+                </div>
+
+                {% elif "Wireless Headphones" in answer %}
+
+                <div class="ai-product-card">
+
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="Wireless Headphones">
+
+                    <h3>Wireless Headphones</h3>
+
+                    <p>Rs. 12000</p>
+
+                </div>
+
+                {% elif "Smart Watch" in answer %}
+
+                <div class="ai-product-card">
+
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12" alt="Smart Watch">
+
+                    <h3>Smart Watch</h3>
+
+                    <p>Rs. 18000</p>
+
+                </div>
+
+                {% endif %}
+
+                {% else %}
+
+                <div class="bot-message">
+
+                    👋 Hello! I am your AI Shopping Assistant.
+
+                    <br><br>
+
+                    You can ask me things like:
+
+                    <ul style="margin-top:15px; line-height:2;">
+                        <li>💻 Best Laptop</li>
+                        <li>🎧 Recommend Headphones</li>
+                        <li>⌚ Smart Watch under 20000</li>
+                        <li>💰 Best product according to my budget</li>
+                        <li>⚖️ Compare Laptop and Smart Watch</li>
+                    </ul>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <form method="POST" class="ai-form">
+
+                <input
+                    type="text"
+                    name="question"
+                    placeholder="Ask anything about our products..."
+                    required>
+
+                <button id="aiButton" class="btn">
+
+                    Ask AI
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Products
+{% endblock %}
+
+{% block content %}
+
+<section class="products-page">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <h1>Explore Our AI Products</h1>
+
+            <p>
+                Discover premium products selected for the future.
+            </p>
+
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+
+                    <span class="product-badge">
+                        AI PICK
+                    </span>
+
+                </div>
+
+                <div class="product-content">
+
+                    <h2>{{ product.name }}</h2>
+
+                    <p>
+                        Premium Quality Product
+                    </p>
+
+                    <div class="rating-row">
+
+    <div class="stars">
+        ⭐⭐⭐⭐⭐
+    </div>
+
+    <div class="product-actions">
+
+        <span class="wishlist" onclick="toggleWishlist(this)">
+    ❤
+</span>
+
+<span class="quick-view"
+      onclick="showProduct('{{ product.name }}','{{ product.price }}','{{ product.image }}')">
+    👁
+</span>
+
+    </div>
+
+</div>
+
+<div class="price-row">
+
+    <h3>Rs. {{ product.price }}</h3>
+
+</div>
+
+                    <a href="/add-to-cart/{{ product.id }}" class="btn">
+
+                        Add To Cart
+
+                    </a>
+<a href="/recommend/{{ product.id }}" class="btn" style="margin-top:10px;">
+    🤖 AI Recommendation
+</a>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+<div id="productModal" class="product-modal">
+
+    <div class="modal-box">
+
+        <span class="close-modal" onclick="closeModal()">
+            ✖
+        </span>
+
+        <img id="modalImage">
+
+        <h2 id="modalName"></h2>
+
+        <h3 id="modalPrice"></h3>
+
+    </div>
+
+</div>
+{% endblock %}

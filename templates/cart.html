@@ -1,0 +1,110 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}
+Shopping Cart
+{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+
+<div class="container">
+
+<h1 class="cart-title">
+🛒 Your Shopping Cart
+</h1>
+
+{% if cart_items %}
+
+<div class="cart-list">
+
+{% for product in cart_items %}
+
+<div class="cart-card">
+
+<div class="cart-image">
+
+<img src="{{ product.image }}" alt="{{ product.name }}">
+
+</div>
+
+<div class="cart-info">
+
+<h2>{{ product.name }}</h2>
+
+<p>Premium AI Product</p>
+
+<h3>Rs. {{ product.price }}</h3>
+
+</div>
+
+<div class="cart-actions">
+
+<div class="qty-box">
+
+<button class="qty-btn">−</button>
+
+<span class="qty-number">{{ product.quantity }}</span>
+
+<button class="qty-btn">+</button>
+
+</div>
+
+<a href="/remove-from-cart/{{ product.id }}"
+class="remove-btn">
+
+Remove
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="cart-summary">
+
+<h2>
+Total : Rs. {{ total }}
+</h2>
+
+<a href="/checkout" class="btn">
+
+Proceed To Checkout
+
+</a>
+
+</div>
+
+{% else %}
+
+<div class="empty-cart">
+
+<h2>
+Your Cart is Empty
+</h2>
+
+<p>
+Start Shopping Now 🚀
+</p>
+
+<a href="/product" class="btn">
+
+Browse Products
+
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</section>
+
+{% endblock %}
+```

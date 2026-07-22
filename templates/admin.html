@@ -1,0 +1,214 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}
+SmartCart Admin
+{% endblock %}
+
+{% block content %}
+
+<section class="admin-page">
+
+<div class="container">
+
+<!-- HEADER -->
+
+<div class="admin-header">
+
+<div>
+
+<h1>🚀 SmartCart Admin Dashboard</h1>
+
+<p>Manage your futuristic AI Store</p>
+
+</div>
+
+<a href="/add-product" class="btn">
+
+➕ Add Product
+
+</a>
+
+<br><br>
+
+<a href="/analytics" class="btn">
+
+📊 Analytics Dashboard
+
+</a>
+</div>
+
+<!-- STATS -->
+
+<div class="admin-stats">
+
+<div class="stat-card">
+
+<h2>{{ products|length }}</h2>
+
+<p>Total Products</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>2050</h2>
+
+<p>Future Ready</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>AI</h2>
+
+<p>Powered Store</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>100%</h2>
+
+<p>Secure Panel</p>
+
+</div>
+
+</div>
+<!-- AI ANALYTICS -->
+
+<div class="analytics-section">
+
+<div class="analytics-card">
+
+<h3>💰 Revenue</h3>
+
+<h1>Rs. 2,45,000</h1>
+
+<div class="progress">
+
+<div class="progress-fill" style="width:78%"></div>
+
+</div>
+
+</div>
+
+<div class="analytics-card">
+
+<h3>📦 Orders</h3>
+
+<h1>142</h1>
+
+<div class="progress">
+
+<div class="progress-fill" style="width:65%"></div>
+
+</div>
+
+</div>
+
+<div class="analytics-card">
+
+<h3>🤖 AI Requests</h3>
+
+<h1>1,285</h1>
+
+<div class="progress">
+
+<div class="progress-fill" style="width:92%"></div>
+
+</div>
+
+</div>
+
+</div>
+<!-- PRODUCT TABLE -->
+
+<div class="admin-table">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Image</th>
+
+<th>Product</th>
+
+<th>Price</th>
+
+<th>Edit</th>
+
+<th>Delete</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product['id'] }}</td>
+
+<td>
+
+<img
+src="{{ product['image'] }}"
+class="product-thumb">
+
+</td>
+
+<td>{{ product['name'] }}</td>
+
+<td>
+
+Rs. {{ product['price'] }}
+
+</td>
+
+<td>
+
+<a
+href="/edit-product/{{ product['id'] }}"
+class="edit-btn">
+
+✏️ Edit
+
+</a>
+
+</td>
+
+<td>
+
+<a
+href="/delete-product/{{ product['id'] }}"
+class="delete-btn">
+
+🗑 Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}
+```

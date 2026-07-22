@@ -1,0 +1,172 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}
+Checkout
+{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+<div class="container">
+
+<div class="checkout-wrapper">
+
+    <!-- LEFT SIDE -->
+
+    <div class="checkout-form">
+
+        <h1>🚀 Secure Checkout</h1>
+
+        <p>
+            Complete your order in just a few steps.
+        </p>
+
+        <form method="POST">
+
+            <div class="input-group">
+
+                <label>Full Name</label>
+
+                <input
+                type="text"
+                name="fullname"
+                placeholder="Enter your full name"
+                required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Email Address</label>
+
+                <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Phone Number</label>
+
+                <input
+                type="text"
+                name="phone"
+                placeholder="+92 300 1234567"
+                required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Shipping Address</label>
+
+                <textarea
+                name="address"
+                rows="4"
+                placeholder="Enter complete address"
+                required></textarea>
+
+                <div class="input-group">
+
+<label>Select Payment Method</label>
+
+<select name="payment" required>
+
+<option value="">Choose Payment Method</option>
+
+<option value="Cash on Delivery">
+Cash on Delivery
+</option>
+
+<option value="JazzCash">
+JazzCash
+</option>
+
+<option value="Easypaisa">
+Easypaisa
+</option>
+
+<option value="Credit Card">
+Credit / Debit Card
+</option>
+
+</select>
+
+</div>
+            </div>
+
+            <button class="btn checkout-btn">
+
+                🚀 Place Order
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="order-summary">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-card">
+
+            <div class="summary-row">
+
+                <span>Products</span>
+
+                <span>{{ cart_items|length }}</span>
+
+            </div>
+
+            <hr>
+
+            <div class="summary-row">
+
+                <span>Shipping</span>
+
+                <span>FREE</span>
+
+            </div>
+
+            <hr>
+
+            <div class="summary-row total">
+
+                <span>Total</span>
+
+                <span>
+                    Rs. {{ total }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="secure-box">
+
+            🔒 Secure Payment
+
+            <br>
+
+            256-bit Encryption Enabled
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}
+```

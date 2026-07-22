@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}
+AI Recommendation
+{% endblock %}
+
+{% block content %}
+
+<section class="ai-page">
+
+<div class="container">
+
+<div class="ai-chat-box">
+
+<div class="ai-header">
+
+<div class="ai-avatar">
+🤖
+</div>
+
+<div>
+
+<h2>SmartCart AI Recommendation</h2>
+
+<p>Personalized buying advice</p>
+
+</div>
+
+</div>
+
+<div class="chat-area">
+
+<div class="user-message">
+
+<h3>{{ product.name }}</h3>
+
+<p>Price: Rs. {{ product.price }}</p>
+
+</div>
+
+<div class="bot-message">
+
+🤖 {{ recommendation|safe }}
+
+</div>
+
+</div>
+
+<div style="text-align:center; margin-top:30px;">
+
+<a href="/product" class="btn">
+⬅ Back To Products
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

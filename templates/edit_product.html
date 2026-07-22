@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Product
+{% endblock %}
+
+{% block content %}
+
+<div class="container" style="padding:60px 0; max-width:600px;">
+
+    <h1>✏️ Edit Product</h1>
+
+    <br>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="name"
+            value="{{ product['name'] }}"
+            required
+            style="width:100%; padding:12px; margin-bottom:15px;">
+
+        <input
+            type="number"
+            name="price"
+            value="{{ product['price'] }}"
+            required
+            style="width:100%; padding:12px; margin-bottom:15px;">
+
+        <input
+            type="text"
+            name="image"
+            value="{{ product['image'] }}"
+            required
+            style="width:100%; padding:12px; margin-bottom:20px;">
+
+        <button type="submit" class="btn">
+            💾 Update Product
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

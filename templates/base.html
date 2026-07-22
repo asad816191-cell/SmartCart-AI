@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SmartCart AI X{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+<div class="cursor-glow"></div>
+<header class="navbar">
+
+    <div class="container nav-container">
+
+        <a href="/" class="logo">
+
+            <span>SMART</span>CART
+
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/product">Products</a>
+
+            <a href="/ai">AI Assistant</a>
+
+            <a href="/cart">Cart</a>
+
+            <a href="/admin">Admin</a>
+
+        </nav>
+
+        <div class="nav-right">
+
+            {% if session.get("user") %}
+
+                <span class="user-name">
+
+                    <i class="ri-user-3-line"></i>
+
+                    {{ session["user"] }}
+
+                </span>
+
+                <a href="/profile" class="nav-btn">
+
+    👤 Profile
+
+</a>
+
+<a href="/logout" class="nav-btn">
+
+    Logout
+
+</a>
+
+{% else %}
+
+    <a href="/login" class="nav-btn">
+
+        Login
+
+    </a>
+
+    <a href="/register" class="nav-btn primary">
+
+        Register
+
+    </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</header>
+
+<main>
+
+{% block content %}
+
+{% endblock %}
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

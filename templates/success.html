@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Order Successful
+{% endblock %}
+
+{% block content %}
+
+<section class="success-page">
+
+<div class="container">
+
+<div class="success-card">
+
+<div class="success-icon">
+✅
+</div>
+
+<h1>Order Placed Successfully!</h1>
+
+<p>
+Thank you <strong>{{ fullname }}</strong> for shopping with SmartCart AI.
+</p>
+
+<p>
+Your order has been received successfully.
+</p>
+
+<br>
+
+<div class="order-info">
+
+<h3>Payment Method</h3>
+
+<p>
+💳 {{ payment }}
+</p>
+
+</div>
+
+<br>
+
+<a href="/" class="btn">
+🏠 Back To Home
+</a>
+
+<a href="/product" class="btn">
+🛒 Continue Shopping
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}
